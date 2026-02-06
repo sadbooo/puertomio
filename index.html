@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puerto Mío, restaurante argentino | El Puerto de Sta María</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #8B0000; /* Rojo Vino Profundo - Va perfecto para carne/argentino */
+            --secondary-color: #D4AF37; /* Dorado */
+            --dark-bg: #1a1a1a;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark-bg);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loader-logo {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .loader-text {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.4rem; /* Ajustado ligeramente para el nombre más largo */
+            color: var(--primary-color) !important;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            /* Imagen de fondo */
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn-custom {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn-custom:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        /* --- RESERVAS --- */
+        .reservation-box {
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        /* --- GALERIA --- */
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            border-radius: 4px;
+            background-color: #eee;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.05);
+        }
+
+        /* --- RESEÑAS --- */
+        .reviews-section {
+            background-color: #f4f4f4;
+        }
+
+        .review-card {
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .user-avatar {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* --- CONTACTO Y MAPA --- */
+        .contact-info-container {
+            background-color: white;
+            padding: 30px;
+            height: 100%;
+        }
+
+        .contact-item {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-item i {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            width: 25px;
+            text-align: center;
+        }
+        
+        .contact-item h5 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .map-container {
+            height: 450px;
+            width: 100%;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        footer {
+            background-color: #111;
+            color: #aaa;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: var(--secondary-color) !important;
+        }
+
+        /* ANIMACIONES */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <div class="loader-text">Puerto Mío</div>
+            <p style="font-family: 'Playfair Display'; font-style: italic; margin-top: 10px; color: #888;">Restaurante Argentino</p>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">PUERTO MÍO</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeria">Parrilla</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#resenas">Opiniones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-custom text-white ms-lg-3 px-4" href="#reservas">Reservar Mesa</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <div class="container">
+            <h1 class="display-1">Pasión Argentina</h1>
+            <p class="lead mb-5 fs-4">El mejor asado y sabor criollo en El Puerto de Santa María</p>
+            <a href="#reservas" class="btn btn-custom btn-lg">Hacer Reserva</a>
+        </div>
+    </header>
+
+    <section id="reservas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Reserva tu Experiencia</h2>
+                <p class="text-muted mt-2">Disfruta de cortes premium y vinos selectos junto a la Av. de la Bajamar</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="reservation-box">
+                        <form onsubmit="confirmarReserva(event)">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Nombre Completo</label>
+                                    <input type="text" class="form-control" required placeholder="Tu nombre">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label">Teléfono de Contacto</label>
+                                    <input type="tel" class="form-control" required placeholder="+34 6...">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mb-4">
+                                    <label class="form-label">Fecha</label>
+                                    <input type="date" class="form-control" required>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <label class="form-label">Hora</label>
+                                    <select class="form-select">
+                                        <option>13:30</option>
+                                        <option>14:00</option>
+                                        <option>14:30</option>
+                                        <option>15:00</option>
+                                        <option>20:30</option>
+                                        <option>21:00</option>
+                                        <option>21:30</option>
+                                        <option>22:00</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4 mb-4">
+                                    <label class="form-label">Comensales</label>
+                                    <input type="number" min="1" max="12" class="form-control" value="2">
+                                </div>
+                            </div>
+                            <div class="text-center mt-2">
+                                <button type="submit" class="btn btn-custom w-100 py-3">Confirmar Solicitud</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestra Parrilla</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Corte Argentino" class="gallery-img shadow-sm">
+                </div>
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Carne a la brasa" class="gallery-img shadow-sm">
+                </div>
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Empanadas y Entrantes" class="gallery-img shadow-sm">
+                </div>
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Chorizo Criollo" class="gallery-img shadow-sm">
+                </div>
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Vino Malbec" class="gallery-img shadow-sm">
+                </div>
+                <div class="col-md-4 col-sm-6 gallery-item">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Postre Dulce de Leche" class="gallery-img shadow-sm">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resenas" class="reviews-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lo que dicen de nosotros</h2>
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google" style="height: 28px; opacity: 0.7; margin-top: 10px;">
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="review-card">
+                        <div class="user-avatar">RC</div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="fst-italic">"Un rincón argentino espectacular en la Bajamar. La carne es exquisita y el punto exacto. El trato del personal fue de 10."</p>
+                        <h5 class="mt-3">Raúl Calvo</h5>
+                        <small class="text-muted">Hace 2 semanas</small>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="review-card">
+                        <div class="user-avatar">MG</div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="fst-italic">"Posiblemente el mejor restaurante de carnes en El Puerto ahora mismo. Ambiente relajado y productos de primera calidad."</p>
+                        <h5 class="mt-3">María González</h5>
+                        <small class="text-muted">Hace 1 mes</small>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="review-card">
+                        <div class="user-avatar">SJ</div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="fst-italic">"Muy buena ubicación frente al río. Las empanadas y el asado merecen mucho la pena. Volveremos seguro."</p>
+                        <h5 class="mt-3">Sonia Jiménez</h5>
+                        <small class="text-muted">Hace 3 semanas</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="container">
+            <div class="row g-0 shadow-lg">
+                <div class="col-lg-5">
+                    <div class="contact-info-container">
+                        <h2 class="mb-5" style="font-family: 'Playfair Display'; color: var(--primary-color);">Visítanos</h2>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <div>
+                                <h5>Dirección</h5>
+                                <p>Av. de la Bajamar, 24<br>11500 El Puerto de Sta María, Cádiz</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h5>Teléfono</h5>
+                                <p><a href="tel:+34645974929" class="text-decoration-none text-dark">645 97 49 29</a></p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h5>Email</h5>
+                                <p>reservas@puertomio.com</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h5>Horario</h5>
+                                <p>
+                                    <strong>Mar - Dom:</strong> 13:00 - 16:30<br>
+                                    <strong>Jue - Sáb:</strong> 20:00 - 23:30<br>
+                                    <span class="text-danger">Lunes Cerrado (Descanso semanal)</span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                             <a href="https://wa.me/34645974929" target="_blank" class="btn btn-success w-100">
+                                <i class="fab fa-whatsapp me-2"></i> Contactar por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="map-container">
+                        <iframe 
+                            width="100%" 
+                            height="100%" 
+                            frameborder="0" 
+                            scrolling="no" 
+                            marginheight="0" 
+                            marginwidth="0" 
+                            style="border:0;"
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://maps.google.com/maps?q=Av.+de+la+Bajamar,+24,+11500+El+Puerto+de+Sta+Mar%C3%ADa&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h3 style="font-family: 'Playfair Display'; color: white; margin-bottom: 20px;">PUERTO MÍO</h3>
+                    <p class="mb-4">Auténtica parrilla argentina en El Puerto de Santa María.</p>
+                    <div class="social-links mb-4">
+                        <a href="#" class="text-white mx-3 fs-5"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white mx-3 fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white mx-3 fs-5"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                    <hr style="border-color: #444;">
+                    <p class="small mb-0">© 2024 Puerto Mío, restaurante argentino. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Lógica del Preloader
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.classList.add('hidden');
+                }, 800);
+            }, 2000);
+        });
+
+        // Simulación de envío de formulario
+        function confirmarReserva(e) {
+            e.preventDefault();
+            const nombre = e.target.querySelector('input[type="text"]').value;
+            alert(`¡Gracias ${nombre}! Hemos recibido tu solicitud para Puerto Mío. Te confirmaremos disponibilidad en breve.`);
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
